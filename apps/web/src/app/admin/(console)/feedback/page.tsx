@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LogoMark, type Product as AnyProduct } from "@/components/logo";
 
-type Product = Exclude<AnyProduct, "forms" | "padi">;
+type Product = Exclude<AnyProduct, "forms" | "padi" | "sign">;
 import { EmptyState, InfoTip, Notice, PageHeader, Panel } from "@/components/ui";
 import { setFeedbackStatus } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/admin/server";

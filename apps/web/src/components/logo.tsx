@@ -3,9 +3,10 @@ import { cn } from "@/lib/utils";
 /**
  * The Workbase family of marks: one shape resting on the marigold base (from Femi's sketch).
  * The shape says what the product does: Workbase = the curved "work" sail, Meet = a video camera,
- * Book = a calendar with a tick, Forms = a sheet with tick boxes, Padi = a chat bubble with a spark (Bizz Padi, the AI assistant). Same tile, same base, same colours, so they read as one family.
+ * Book = a calendar with a tick, Forms = a sheet with tick boxes, Padi = a chat bubble with a spark (Bizz Padi, the AI assistant),
+ * Sign = a handwritten signature stroke on a signing line. Same tile, same base, same colours, so they read as one family.
  */
-export type Product = "workbase" | "meet" | "book" | "forms" | "padi";
+export type Product = "workbase" | "meet" | "book" | "forms" | "padi" | "sign";
 
 /** The shape on the base, drawn on the 48-unit tile grid (white on violet). */
 function Shape({ product, on }: { product: Product; on: "tile" | "plain" }) {
@@ -50,6 +51,16 @@ function Shape({ product, on }: { product: Product; on: "tile" | "plain" }) {
       </>
     );
   }
+  if (product === "sign") {
+    // A handwritten signature stroke (loop, then a long tail) sitting on the signing line.
+    return (
+      <>
+        <path d="M11 22.5c2.6-6 5.6-11.6 7.6-11 2.4.7-2.6 12.7.2 13 2.4.2 4.4-6.4 6.4-6.2 1.8.2.4 5.4 2.2 5.6 1.6.2 3.4-2.4 9.6-3.2"
+          fill="none" stroke={fg ?? "currentColor"} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="11" y="26.3" width="26" height="2" rx="1" fill={on === "tile" ? "#fff" : "currentColor"} opacity="0.55" />
+      </>
+    );
+  }
   return <path d="M12 28V17C12 13.4 14.5 11 17.8 11C26 11 33 17.6 36.5 28Z" fill={fg} />;
 }
 
@@ -74,7 +85,7 @@ export function LogoMark({ className, tile = false, product = "workbase" }: { cl
   // Without the tile: the same shape, larger and violet, on the wider base.
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <g transform="translate(-7 -6.7) scale(1.333)" className="fill-brand-600 dark:fill-brand-400">
+      <g transform="translate(-7 -6.7) scale(1.333)" className="fill-brand-600 text-brand-600 dark:fill-brand-400 dark:text-brand-400">
         <Shape product={product} on="plain" />
       </g>
       <rect x="4" y="32" width="40" height="8" rx="4" fill="#F2A93B" />
@@ -91,7 +102,7 @@ export function Logo({ className, size = "md", product = "workbase" }: { classNa
       <LogoMark className={mark} product={product} />
       <span className={cn("font-brand font-bold tracking-tight text-slate-900", text)}>
         Workbase
-        {product !== "workbase" && <span className="text-brand-600 dark:text-brand-700"> {product === "meet" ? "Meet" : product === "forms" ? "Forms" : product === "padi" ? "Padi" : "Book"}</span>}
+        {product !== "workbase" && <span className="text-brand-600 dark:text-brand-700"> {product === "meet" ? "Meet" : product === "forms" ? "Forms" : product === "padi" ? "Padi" : product === "sign" ? "Sign" : "Book"}</span>}
       </span>
     </span>
   );
